@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>annarae will you be my valentine?</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: pink;
+font-family: system-ui;
+overflow: hidden;
+}
+
+.card {
+background: white;
+padding: 30px;
+border-radius: 20px;
+text-align: center;
+box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+button {
+padding: 15px 25px;
+font-size: 18px;
+border: none;
+border-radius: 999px;
+cursor: pointer;
+margin: 10px;
+}
+
+#yes { background: hotpink; color: white; }
+#no { background: lightgray; }
+
+#result { display: none; font-size: 28px; margin-top: 20px; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>annarae will you be my valentine?</h1>
+<button id="yes">Yes</button>
+<button id="no">No</button>
+<div id="result">YAY!!! 🎉</div>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const result = document.getElementById("result");
+
+yes.onclick = () => {
+result.style.display = "block";
+confetti();
+};
+
+no.onmouseover = () => {
+no.style.position = "absolute";
+no.style.left = Math.random() * window.innerWidth + "px";
+no.style.top = Math.random() * window.innerHeight + "px";
+};
+</script>
+
+</body>
+</html>
